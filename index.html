@@ -77,6 +77,9 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px;border-radi
 .rr .who{font-size:16px;color:var(--muted)}
 .tl{list-style:none;padding:0;margin:8px 0 0}.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.tl .tm{flex:none;width:96px;color:var(--muted);font-size:16px}.tl b{color:#C62828;margin-right:2px}.tl li.lg{color:var(--muted)}
 .btn.pc{text-align:left}.btn.pc.on{background:var(--mustbg);border-color:var(--must);color:var(--must);font-weight:600}
+.btn.unv{background:#FAEEDA;border-color:#EF9F27;color:#633806;text-align:left}.nv{background:#FAEEDA;color:#633806;border-radius:6px;padding:0 6px;font-size:16px}
+.rd{background:#fff;border:1px solid #CFC9BC;border-radius:12px;margin-top:10px;overflow:hidden}.rdh{display:flex;justify-content:space-between;gap:8px;padding:12px;font-weight:600;cursor:pointer}.rds{font-weight:400;color:var(--muted);font-size:16px;text-align:right;flex:none;max-width:48%}.rdx{padding:0 12px 10px;color:var(--muted);font-size:16px}
+.rr2{border-top:1px solid var(--line);padding:10px 12px}.rr2 a{color:#185FA5;text-decoration:none}.rr2 .nm b{color:#C62828}.rr2.sk .nm span{text-decoration:line-through;color:#9A958A}.seg{display:flex;gap:6px;margin-top:6px}.seg button{flex:1;padding:8px 2px;border-radius:8px;border:1px solid #CFC9BC;background:#fff;font-size:16px}.seg .M.sel{background:var(--mustbg);border-color:var(--must);color:var(--must)}.seg .N.sel{background:var(--nicebg);border-color:var(--nice)}.seg .S.sel{background:var(--skipbg);border-color:var(--skip);color:var(--skip)}
 .dl{list-style:none;padding:0;margin:8px 0}.dl li{padding:12px 4px;border-bottom:1px solid var(--line)}
 </style>
 </head>
@@ -124,8 +127,8 @@ var MODE = 'vote', VOTERS = [], CLOSE = '', RKEY = '';
 var STATUS_ZH = {'In plan':'已排入','In plan (optional)':'已排入（可选）','Added 04/12':'04/12 新加','Fit in (proposed)':'建议加入','Optional':'可选','Alternative':'备选','Not fitted':'未排入','Pick one':'选一个'};
 var STATUS_COL = {'In plan':'#2E7D32','In plan (optional)':'#2E7D32','Added 04/12':'#1565C0','Fit in (proposed)':'#E65100','Optional':'#6A1B9A','Alternative':'#6A1B9A','Not fitted':'#757575','Pick one':'#AD1457'};
 var T = {
- zh:{title:'京都·大阪 12月旅行投票',dates:'2026年12月19–29日',help:'一起选去哪里',who:'你是谁？',other:'其他（自己输入名字）',otherPh:'输入你的名字',ok:'确定',hiName:'你好',how:'每个地方点一下',mustL:'必去',mustD:'我很想去',niceL:'可以',niceD:'去不去都可以',skipL:'不去',skipD:'不太想去',howNote:'大约15分钟。每点一下就自动保存，可以随时停下，下次打开继续。',start:'开始',resume:'继续上次',dayBtn:'开始投票这一天',where:'📍 在哪里？',more:'详情 ▾',less:'收起 ▴',hi:'亮点',winter:'冬天会怎样',back:'‹ 上一个',skipFor:'先跳过 ›',saved:'已保存',pickTitle:'选一个',any:'都可以',review:'你的选择',skipped:'你选了“不去”的地方',none:'没有',unvoted:'还没投票',goVote:'去投票',noteQ:'还想去哪里？有什么意见？',notePh:'可以不写',done:'完成',thanks:'谢谢',closes:'投票截止',change:'修改我的投票',plan:'Zoey会在截止后发出最终行程。',days:'目录',mapOf:'地图',backVote:'‹ 返回投票',stop:'第{n}站',pickStop:'第{n}站 · 选一个',photo:'照片',results:'投票结果',voted:'已投',notesT:'大家的意见',nobody:'还没有人投票',change2:'换人',lang:'EN',fixed:'行程固定项目',offline:'网络不好，稍后会自动重新保存',opt:'方案',paceQ:'这一天的安排，你觉得？',paceF:'太满了，想轻松一点',paceO:'刚好',paceM:'太松了，可以再加',paceNote:'想加什么？有什么意见？（可以不写）',pacePh:'例如：下午想去购物',nextDay:'下一天 ›',timeline:'今天的时间表',pace:'这一天'},
- en:{title:'Kyoto · Osaka trip vote',dates:'19–29/12/2026',help:'Help choose where we go',who:'Who are you?',other:'Others (type your name)',otherPh:'Type your name',ok:'OK',hiName:'Hi',how:'One tap per place',mustL:'Must',mustD:'I really want this',niceL:'Nice',niceD:'Happy either way',skipL:'Skip',skipD:'Rather not',howNote:'About 15 minutes. Every tap saves automatically, so you can stop and come back anytime.',start:'Start',resume:'Continue where I left off',dayBtn:'Vote this day',where:'📍 Where is this?',more:'More ▾',less:'Less ▴',hi:'Highlights',winter:'In winter',back:'‹ Back',skipFor:'Skip for now ›',saved:'Saved',pickTitle:'Pick one',any:'Any is fine',review:'Your choices',skipped:'Places you said “Skip” to',none:'None',unvoted:'Not voted yet',goVote:'Go vote',noteQ:'Anywhere else? Any comments?',notePh:'Optional',done:"I'm done",thanks:'Thank you',closes:'Voting closes',change:'Change my votes',plan:'Zoey will share the final plan after voting closes.',days:'Days',mapOf:'map',backVote:'‹ Back to voting',stop:'Stop {n}',pickStop:'Stop {n} · pick one',photo:'Photo',results:'Results',voted:'voted',notesT:'Comments',nobody:'No votes yet',change2:'Switch',lang:'中文',fixed:'Fixed',offline:'Connection is weak; votes will save again shortly',opt:'Option',paceQ:'How does this day feel?',paceF:'Too full, make it easier',paceO:'Just right',paceM:'Too light, add more',paceNote:'Anything to add or change? (optional)',pacePh:'For example: shopping in the afternoon',nextDay:'Next day ›',timeline:'Today’s timeline',pace:'This day'}
+ zh:{title:'京都·大阪 12月旅行投票',dates:'2026年12月19–29日',help:'一起选去哪里',who:'你是谁？',other:'其他（自己输入名字）',otherPh:'输入你的名字',ok:'确定',hiName:'你好',how:'每个地方点一下',mustL:'必去',mustD:'我很想去',niceL:'可以',niceD:'去不去都可以',skipL:'不去',skipD:'不太想去',howNote:'大约15分钟。每点一下就自动保存，可以随时停下，下次打开继续。',start:'开始',resume:'继续上次',dayBtn:'开始投票这一天',where:'📍 在哪里？',more:'详情 ▾',less:'收起 ▴',hi:'亮点',winter:'冬天会怎样',back:'‹ 上一个',skipFor:'先跳过 ›',saved:'已保存',pickTitle:'选一个',any:'都可以',review:'你的选择',skipped:'你选了“不去”的地方',none:'没有',unvoted:'还没投票',goVote:'去投票',noteQ:'还想去哪里？有什么意见？',notePh:'可以不写',done:'完成',thanks:'谢谢',closes:'投票截止',change:'修改我的投票',plan:'Zoey会在截止后发出最终行程。',days:'目录',mapOf:'地图',backVote:'‹ 返回投票',stop:'第{n}站',pickStop:'第{n}站 · 选一个',photo:'照片',results:'投票结果',voted:'已投',notesT:'大家的意见',nobody:'还没有人投票',change2:'换人',lang:'EN',fixed:'行程固定项目',offline:'网络不好，稍后会自动重新保存',opt:'方案',myTrip:'我的行程',myTripSub:'看看每天你选了什么，点一下就能改。',unvotedN:'还有 {n} 个没投 › 去投票',notVoted:'还没投',detail:'看照片和详情 ›',paceChange:'改这一天的感觉 ›',chg:'改',mostSkip:'⚠ 大部分不去',changeAnytime:'08/12 之前随时可以回来改',paceQ:'这一天的安排，你觉得？',paceF:'太满了，想轻松一点',paceO:'刚好',paceM:'太松了，可以再加',paceNote:'想加什么？有什么意见？（可以不写）',pacePh:'例如：下午想去购物',nextDay:'下一天 ›',timeline:'今天的时间表',pace:'这一天'},
+ en:{title:'Kyoto · Osaka trip vote',dates:'19–29/12/2026',help:'Help choose where we go',who:'Who are you?',other:'Others (type your name)',otherPh:'Type your name',ok:'OK',hiName:'Hi',how:'One tap per place',mustL:'Must',mustD:'I really want this',niceL:'Nice',niceD:'Happy either way',skipL:'Skip',skipD:'Rather not',howNote:'About 15 minutes. Every tap saves automatically, so you can stop and come back anytime.',start:'Start',resume:'Continue where I left off',dayBtn:'Vote this day',where:'📍 Where is this?',more:'More ▾',less:'Less ▴',hi:'Highlights',winter:'In winter',back:'‹ Back',skipFor:'Skip for now ›',saved:'Saved',pickTitle:'Pick one',any:'Any is fine',review:'Your choices',skipped:'Places you said “Skip” to',none:'None',unvoted:'Not voted yet',goVote:'Go vote',noteQ:'Anywhere else? Any comments?',notePh:'Optional',done:"I'm done",thanks:'Thank you',closes:'Voting closes',change:'Change my votes',plan:'Zoey will share the final plan after voting closes.',days:'Days',mapOf:'map',backVote:'‹ Back to voting',stop:'Stop {n}',pickStop:'Stop {n} · pick one',photo:'Photo',results:'Results',voted:'voted',notesT:'Comments',nobody:'No votes yet',change2:'Switch',lang:'中文',fixed:'Fixed',offline:'Connection is weak; votes will save again shortly',opt:'Option',myTrip:'My itinerary',myTripSub:'Check what you chose each day; tap to change.',unvotedN:'{n} not voted yet › Go vote',notVoted:'Not voted',detail:'Photos and details ›',paceChange:'Change how this day feels ›',chg:'change',mostSkip:'⚠ mostly skipped',changeAnytime:'You can come back and change anything until 08/12',paceQ:'How does this day feel?',paceF:'Too full, make it easier',paceO:'Just right',paceM:'Too light, add more',paceNote:'Anything to add or change? (optional)',pacePh:'For example: shopping in the afternoon',nextDay:'Next day ›',timeline:'Today’s timeline',pace:'This day'}
 };
 var S = {lang:'zh', voter:'', votes:{}, note:'', i:0, seq:[], data:null, queue:[]};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
@@ -254,16 +257,44 @@ function render(){
     app.innerHTML=h; return;
   }
   if(s.type==='pace'){ h+=paceHtml(s)+navHtml()+'</div>'; app.innerHTML=h; return; }
-  if(s.type==='review'){
-    var c={M:0,N:0,S:0}, skips=[], un=[];
-    voteable().forEach(function(x){var k=itemKey(x),v=S.votes[k]; if(x.type==='place'){ if(v) c[v]=(c[v]||0)+1; else un.push(x); if(v==='S') skips.push(x);} else if(!v) un.push(x);});
-    h+='<h1>'+t('review')+'</h1><div class="stat"><div style="background:var(--mustbg);color:var(--must)">'+c.M+'<br>'+t('mustL')+'</div><div style="background:var(--nicebg)">'+c.N+'<br>'+t('niceL')+'</div><div style="background:var(--skipbg);color:var(--skip)">'+c.S+'<br>'+t('skipL')+'</div></div>';
-    if(un.length){ h+='<h2>'+t('unvoted')+' ('+un.length+')</h2><button class="btn pri" onclick="goFirstUnvoted()">'+t('goVote')+'</button>'; }
-    h+='<h2 style="margin-top:14px">'+t('skipped')+'</h2><ul class="dl">'+(skips.length?skips.map(function(x){return '<li onclick="go('+S.seq.indexOf(x)+')">'+esc(dayLabel(x.day))+' · '+esc(tx(x.p,'name'))+' ›</li>';}).join(''):'<li class="sub">'+t('none')+'</li>')+'</ul>';
-    h+='<h2 style="margin-top:14px">'+t('noteQ')+'</h2><textarea id="note" placeholder="'+t('notePh')+'">'+esc(S.note)+'</textarea><button class="btn pri" onclick="finish()">'+t('done')+'</button>'+navHtml()+'</div>';
-    app.innerHTML=h; return;
-  }
+  if(s.type==='review'){ h+=reviewHtml()+navHtml()+'</div>'; app.innerHTML=h; return; }
 }
+function reviewHtml(){
+  var c={M:0,N:0,S:0}, un=0;
+  voteable().forEach(function(x){var v=S.votes[itemKey(x)]; if(!v) un++; else if(x.type==='place') c[v]=(c[v]||0)+1;});
+  var h='<h1>'+t('myTrip')+'</h1><p class="sub">'+t('myTripSub')+'</p><div class="stat"><div style="background:var(--mustbg);color:var(--must)">'+t('mustL')+' '+c.M+'</div><div style="background:var(--nicebg)">'+t('niceL')+' '+c.N+'</div><div style="background:var(--skipbg);color:var(--skip)">'+t('skipL')+' '+c.S+'</div></div>';
+  if(un) h+='<button class="btn unv" onclick="goFirstUnvoted()">'+t('unvotedN',un)+'</button>';
+  var days=[]; S.seq.forEach(function(s,i){ if(s.type==='day') days.push({d:s.day,i:i,items:[]}); else if(days.length&&s.type!=='review') days[days.length-1].items.push({s:s,i:i}); });
+  if(!S.open){ S.open={}; for(var a=0;a<days.length;a++){ if(days[a].items.some(function(x){var k=itemKey(x.s);return k&&!S.votes[k];})){ S.open[days[a].d.day]=1; break; } } }
+  days.forEach(function(D){
+    var dk=D.d.day, nf=dk==='Not fitted', open=!!S.open[dk], m=0,sk=0,pv=0,nu=0;
+    D.items.forEach(function(x){ var k=itemKey(x.s); if(!k) return; var v=S.votes[k]; if(!v){nu++;return;} if(x.s.type==='place'){pv++; if(v==='M')m++; if(v==='S')sk++;} });
+    var warn=pv>=2&&sk>pv/2;
+    var sum=open?'▾':(nu?'<span class="nv">'+t('notVoted')+' '+nu+'</span> ':'')+t('mustL')+' '+m+' · '+t('skipL')+' '+sk+(warn?' <span style="color:var(--skip)">'+t('mostSkip')+'</span>':'')+' ▸';
+    h+='<div class="rd"><div class="rdh" onclick="toggleDay(\''+dk+'\')"><span>'+esc(dayLabel(D.d))+' · '+esc(tx(D.d,'title'))+'</span><span class="rds">'+sum+'</span></div>';
+    if(open){
+      var extras=[];
+      D.items.forEach(function(x){ if(x.s.type==='pace'){ var pv2=S.votes['pace:'+dk]; extras.push(t('pace')+'：'+(pv2?t({F:'paceF',O:'paceO',M:'paceM'}[pv2]):t('notVoted'))); }
+        if(x.s.type==='pick'){ var cv=S.votes['pick:'+x.s.group], o=x.s.items.filter(function(q){return q.id===cv;})[0]; extras.push(pickTitle(x.s)+'：'+(cv==='any'?t('any'):o?(o.opt+' '+tx(o,'name')):t('notVoted'))); } });
+      if(extras.length) h+='<div class="rdx">'+extras.map(esc).join('<br>')+'</div>';
+      D.items.forEach(function(x){
+        if(x.s.type==='place'){ var p=x.s.p, v=S.votes[p.id]||'';
+          h+='<div class="rr2'+(v==='S'?' sk':'')+'"><div class="nm"><b>'+(nf?'#':'')+p.stop+'</b> <span>'+esc(tx(p,'name'))+'</span>'+(v?'':' <span class="nv">'+t('notVoted')+'</span>')+'</div><div class="seg">'+
+            ['M','N','S'].map(function(o){return '<button class="'+o+(v===o?' sel':'')+'" onclick="reviewVote(\''+p.id+'\',\''+o+'\')">'+(v===o?'✓ ':'')+t({M:'mustL',N:'niceL',S:'skipL'}[o])+'</button>';}).join('')+'</div></div>';
+        }
+        if(x.s.type==='pick'){ h+='<div class="rr2"><a href="#" onclick="go('+x.i+');return false;">'+esc(pickTitle(x.s))+' · '+t('chg')+' ›</a></div>'; }
+        if(x.s.type==='pace'){ h+='<div class="rr2"><a href="#" onclick="go('+x.i+');return false;">'+t('paceChange')+'</a></div>'; }
+      });
+      h+='<div class="rr2"><a href="#" onclick="go('+D.i+');return false;">'+t('detail')+'</a></div>';
+    }
+    h+='</div>';
+  });
+  h+='<h2 style="margin-top:16px">'+t('noteQ')+'</h2><textarea id="note" placeholder="'+t('notePh')+'">'+esc(S.note)+'</textarea><button class="btn pri" onclick="finish()">'+t('done')+'</button><p class="sub" style="text-align:center">'+t('changeAnytime')+'</p>';
+  return h;
+}
+function keepScroll(fn){ var y=window.scrollY, n=document.getElementById('note'), nv=n?n.value:null; fn(); if(nv!==null&&document.getElementById('note')) document.getElementById('note').value=nv; window.scrollTo(0,y); }
+function toggleDay(dk){ keepScroll(function(){ S.open[dk]=!S.open[dk]; render(); }); }
+function reviewVote(k,v){ voteRaw(k,v); toast('✓ '+t('saved')); keepScroll(render); }
 function pickTitle(s){ if(s.group==='xmas') return S.lang==='zh'?'平安夜晚餐 · 阿倍野HARUKAS':'Christmas Eve dinner · Abeno Harukas'; if(s.group==='kobe') return S.lang==='zh'?'神户牛午餐 · 三宫':'Kobe beef lunch · Sannomiya'; var hd=s.items.filter(function(q){return !q.opt;})[0]; return hd?tx(hd,'name'):s.group; }
 function paceHtml(s){
   var k='pace:'+s.day.day, cur=S.votes[k]||'', note=S.votes['pacenote:'+s.day.day]||'';
