@@ -33,7 +33,7 @@ h2{font-size:21px;margin:0;color:var(--ink)}
 .why{margin-top:8px}
 .row{display:flex;gap:8px;margin-top:10px}
 .sbtn{flex:1;padding:10px 6px;border-radius:10px;border:1px solid #CFC9BC;background:#fff;font-size:16px;color:#222}
-.sbtn.map{background:#E6F0FA;border-color:#B5D4F4;color:#0C447C}
+.sbtn.loc{background:#E6F0FA;border-color:#B5D4F4;color:#0C447C}
 .more{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .more.on{display:block}
 .more h3{font-size:17px;margin:8px 0 2px;color:var(--ink)}
@@ -221,7 +221,7 @@ function render(){
   if(s.type==='place'){
     var p=s.p, k=p.id, cur=S.votes[k]||'', nf=p.day==='Not fitted';
     h+='<div class="card">'+photosHtml(p)+'<div class="body"><div class="meta">'+esc(dayLabel(s.day))+' · '+(nf?'#'+p.stop:t('stop',p.stop))+' · '+esc(p.time)+'</div><div style="margin-top:6px">'+chip(p.status)+'</div><h2 style="margin-top:6px">'+esc(tx(p,'name'))+'</h2><div class="sub">'+esc(subName(p))+'</div><div class="why">'+esc(tx(p,'why'))+'</div>'+
-      '<div class="row"><button class="sbtn map" onclick="openMap(\''+p.id+'\')">'+t('where')+'</button><button class="sbtn" id="mbtn" onclick="toggleMore()">'+t('more')+'</button></div>'+
+      '<div class="row"><button class="sbtn loc" onclick="openMap(\''+p.id+'\')">'+t('where')+'</button><button class="sbtn" id="mbtn" onclick="toggleMore()">'+t('more')+'</button></div>'+
       '<div class="more" id="more"><h3>'+t('hi')+'</h3><ul>'+lines(tx(p,'hi')).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><h3>'+t('winter')+'</h3><div>'+esc(tx(p,'winter'))+'</div>'+(p.credit?'<div class="credit">'+t('photo')+': '+esc(p.credit)+'</div>':'')+'</div>'+
       '<div class="votes">'+['M','N','S'].map(function(v){var lab={M:'mustL',N:'niceL',S:'skipL'}[v],alt={M:'must',N:'nice',S:'skip'}[v];return '<button class="v '+v+(cur===v?' sel':'')+'" onclick="vote(\''+k+'\',\''+v+'\')">'+t(lab)+'<small>'+(S.lang==='zh'?{M:'Must',N:'Nice',S:'Skip'}[v]:{M:'必去',N:'可以',S:'不去'}[v])+'</small></button>';}).join('')+'</div></div></div>'+navHtml()+'</div>';
     app.innerHTML=h; return;
@@ -287,7 +287,8 @@ function drawMap(el,ps,hiId){
     var cls='pin'+(hiId?(p.stop===hiId?' hi':' dim'):''); var sz=(hiId&&p.stop===hiId)?36:26;
     window.L.marker(ll,{icon:window.L.divIcon({className:'',html:'<div class="'+cls+'">'+p.stop+'</div>',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),zIndexOffset:(hiId&&p.stop===hiId)?1000:0}).addTo(m);
   });
-  if(pts.length===1) m.setView(pts[0],15); else m.fitBounds(pts,{padding:[30,30]});
+  var hp=null; ps.forEach(function(p){ if(hiId&&p.stop===hiId&&p.lat!=='') hp=[+p.lat,+p.lng]; });
+  if(hp) m.setView(hp,14); else if(pts.length===1) m.setView(pts[0],15); else m.fitBounds(pts,{padding:[30,30]});
   maps[el]=m; setTimeout(function(){m.invalidateSize();},200);
 }
 function openMap(id){
@@ -310,6 +311,7 @@ function renderResults(){
   app.innerHTML='<div class="wrap"><h1>'+t('results')+'</h1><p class="sub">…</p></div>';
   google.script.run.withSuccessHandler(function(js){
     var R=JSON.parse(js), by={}, voters={};
+    R.votes=R.votes.filter(function(r){return String(r[0]).indexOf('__')!==0;}); Object.keys(R.notes||{}).forEach(function(k){if(k.indexOf('__')===0)delete R.notes[k];});
     R.votes.forEach(function(r){ (by[r[1]]=by[r[1]]||[]).push(r); voters[r[0]]=(voters[r[0]]||0)+1; });
     var tot=voteable().length;
     var h='<div class="top"><span class="who">'+t('results')+'</span><button onclick="toggleLang()">'+t('lang')+'</button></div><div class="wrap"><h1>'+t('results')+'</h1>';
