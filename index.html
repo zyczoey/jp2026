@@ -78,7 +78,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px;border-radi
 .tl{list-style:none;padding:0;margin:8px 0 0}.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.tl .tm{flex:none;width:96px;color:var(--muted);font-size:16px}.tl b{color:#C62828;margin-right:2px}.tl li.lg{color:var(--muted)}
 .btn.pc{text-align:left}.btn.pc.on{background:var(--mustbg);border-color:var(--must);color:var(--must);font-weight:600}
 .btn.unv{background:#FAEEDA;border-color:#EF9F27;color:#633806;text-align:left}.nv{background:#FAEEDA;color:#633806;border-radius:6px;padding:0 6px;font-size:16px}
-.rd{background:#fff;border:1px solid #CFC9BC;border-radius:12px;margin-top:10px;overflow:hidden}.rdh{display:flex;justify-content:space-between;gap:8px;padding:12px;font-weight:600;cursor:pointer}.rds{font-weight:400;color:var(--muted);font-size:16px;text-align:right;flex:none;max-width:48%}.rdx{padding:0 12px 10px;color:var(--muted);font-size:16px}
+.rd{background:#fff;border:1px solid #CFC9BC;border-radius:12px;margin-top:10px;overflow:hidden}.rdh{padding:12px;cursor:pointer}.rdt{display:flex;justify-content:space-between;gap:8px;font-weight:600}.rdt .arr{flex:none;color:var(--muted)}.rds{color:var(--muted);font-size:16px;margin-top:4px}.rdx{padding:0 12px 10px;color:var(--muted);font-size:16px}
 .rr2{border-top:1px solid var(--line);padding:10px 12px}.rr2 a{color:#185FA5;text-decoration:none}.rr2 .nm b{color:#C62828}.rr2.sk .nm span{text-decoration:line-through;color:#9A958A}.seg{display:flex;gap:6px;margin-top:6px}.seg button{flex:1;padding:8px 2px;border-radius:8px;border:1px solid #CFC9BC;background:#fff;font-size:16px}.seg .M.sel{background:var(--mustbg);border-color:var(--must);color:var(--must)}.seg .N.sel{background:var(--nicebg);border-color:var(--nice)}.seg .S.sel{background:var(--skipbg);border-color:var(--skip);color:var(--skip)}
 .dl{list-style:none;padding:0;margin:8px 0}.dl li{padding:12px 4px;border-bottom:1px solid var(--line)}
 </style>
@@ -270,12 +270,12 @@ function reviewHtml(){
     var dk=D.d.day, nf=dk==='Not fitted', open=!!S.open[dk], m=0,sk=0,pv=0,nu=0;
     D.items.forEach(function(x){ var k=itemKey(x.s); if(!k) return; var v=S.votes[k]; if(!v){nu++;return;} if(x.s.type==='place'){pv++; if(v==='M')m++; if(v==='S')sk++;} });
     var warn=pv>=2&&sk>pv/2;
-    var sum=open?'▾':(nu?'<span class="nv">'+t('notVoted')+' '+nu+'</span> ':'')+t('mustL')+' '+m+' · '+t('skipL')+' '+sk+(warn?' <span style="color:var(--skip)">'+t('mostSkip')+'</span>':'')+' ▸';
-    h+='<div class="rd"><div class="rdh" onclick="toggleDay(\''+dk+'\')"><span>'+esc(dayLabel(D.d))+' · '+esc(tx(D.d,'title'))+'</span><span class="rds">'+sum+'</span></div>';
+    var sum=open?'':(nu?'<span class="nv">'+t('notVoted')+' '+nu+'</span> ':'')+(pv?t('mustL')+' '+m+' · '+t('skipL')+' '+sk:'')+(warn?' <span style="color:var(--skip)">'+t('mostSkip')+'</span>':'');
+    h+='<div class="rd"><div class="rdh" onclick="toggleDay(\''+dk+'\')"><div class="rdt"><span>'+esc(dayLabel(D.d))+' · '+esc(tx(D.d,'title'))+'</span><span class="arr">'+(open?'▾':'▸')+'</span></div>'+(sum?'<div class="rds">'+sum+'</div>':'')+'</div>';
     if(open){
       var extras=[];
       D.items.forEach(function(x){ if(x.s.type==='pace'){ var pv2=S.votes['pace:'+dk]; extras.push(t('pace')+'：'+(pv2?t({F:'paceF',O:'paceO',M:'paceM'}[pv2]):t('notVoted'))); }
-        if(x.s.type==='pick'){ var cv=S.votes['pick:'+x.s.group], o=x.s.items.filter(function(q){return q.id===cv;})[0]; extras.push(pickTitle(x.s)+'：'+(cv==='any'?t('any'):o?(o.opt+' '+tx(o,'name')):t('notVoted'))); } });
+        if(x.s.type==='pick'){ var cv=S.votes['pick:'+x.s.group], o=x.s.items.filter(function(q){return q.id===cv;})[0]; extras.push(pickTitle(x.s).replace(/[？?]$/,'')+'：'+(cv==='any'?t('any'):o?(o.opt+' '+tx(o,'name')):t('notVoted'))); } });
       if(extras.length) h+='<div class="rdx">'+extras.map(esc).join('<br>')+'</div>';
       D.items.forEach(function(x){
         if(x.s.type==='place'){ var p=x.s.p, v=S.votes[p.id]||'';
