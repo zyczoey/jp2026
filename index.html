@@ -281,7 +281,7 @@ function drawMap(el,ps,hiId){
   if(typeof L_==='undefined'&&typeof window.L==='undefined') return;
   if(maps[el]){maps[el].remove();delete maps[el];}
   var m=window.L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:false});
-  window.L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(m);
+  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
   var pts=[], seen={};
   ps.forEach(function(p){ if(p.lat===''||seen[p.stop]) return; seen[p.stop]=1; var ll=[+p.lat,+p.lng]; pts.push(ll);
     var cls='pin'+(hiId?(p.stop===hiId?' hi':' dim'):''); var sz=(hiId&&p.stop===hiId)?36:26;
