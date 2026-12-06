@@ -439,7 +439,7 @@ function drawMap(el,ps,hiId){
   var hp=null; ps.forEach(function(p){ if(hiId&&p.stop===hiId&&p.lat!=='') hp=[+p.lat,+p.lng]; });
   var dd=ps.length?S.data.days.filter(function(x){return x.day===ps[0].day;})[0]:null, hts=(dd&&dd.hotels)||[];
   hts.forEach(function(ht){ var ll=[ht[2],ht[3]]; var nm=S.lang==='zh'?ht[0]:ht[1];
-    var hm=window.L.marker(ll,{icon:window.L.divIcon({className:'',html:'<div class="htl"><span>宿</span><em>'+esc(nm)+'</em></div>',iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:500}).addTo(m);
+    var hm=window.L.marker(ll,{icon:window.L.divIcon({className:'',html:'<div class="htl"><span>宿</span><em>'+esc(nm)+'</em></div>',iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:-500}).addTo(m);
     hm.on('click',function(){ var d=hm.getElement()&&hm.getElement().querySelector('.htl'); if(d) d.classList.toggle('show'); });
     if(!hiId) pts.push(ll); });
   function km(a,b){var dx=(a[1]-b[1])*91,dy=(a[0]-b[0])*111;return Math.sqrt(dx*dx+dy*dy);}
