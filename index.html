@@ -91,7 +91,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px;border-radi
 .phm{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:10px 14px;color:#185FA5;font-size:16px}
 .hint{background:#FAEEDA;color:#633806;padding:8px 14px;font-size:16px}.optnote{background:#FAEEDA;border:1px solid #EF9F27;color:#633806;border-radius:10px;padding:10px 12px;margin-top:12px}
 .bsub{display:block;font-weight:400;color:var(--muted);font-size:16px;margin-top:2px}.bfsub{margin:6px 0 4px 10px;padding-left:10px;border-left:3px solid var(--must)}.bfrow{padding:6px 0;border-bottom:1px solid var(--line)}.bfrow b{display:block;margin-bottom:2px}
-.dts{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}.dt{border-radius:6px;padding:1px 7px;font-size:16px}.dt.m{background:#FAECE7;color:#712B13}.dt.v{background:#EAF3DE;color:#27500A}.dt.q{background:#F1EFE8;color:#444441}.dt.n{background:#F1EFE8;color:#5F5E5A}.dt.f{background:#FAEEDA;color:#633806}
+.dts{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}.dt{border-radius:6px;padding:1px 7px;font-size:16px}.dt.dm{background:#FAECE7;color:#712B13}.dt.dv{background:#EAF3DE;color:#27500A}.dt.dq{background:#F1EFE8;color:#444441}.dt.dn{background:#F1EFE8;color:#5F5E5A}.dt.df{background:#FAEEDA;color:#633806}
 .ptl li.free{color:#185FA5}.ptl li.lg,.ptl li.nv2{color:var(--muted)}.ptl li.bf{color:#27500A}
 .rtabs{display:flex;gap:6px;margin:6px 0 10px}.rtabs button{flex:1;padding:10px;border-radius:10px;border:1.5px solid #CFC9BC;background:#fff;font-size:16px}.rtabs button.on{background:var(--mustbg);border-color:var(--must);color:var(--must);font-weight:600}
 .dl{list-style:none;padding:0;margin:8px 0}.dl li{padding:12px 4px;border-bottom:1px solid var(--line)}
@@ -359,9 +359,9 @@ function bfChoice(dk){
   return t('notChosen');
 }
 function dietHtml(p){ if(!p.diet) return ''; var d=' '+p.diet+' ', o='';
-  if(d.indexOf(' VG ')>=0) o+='<span class="dt v">🥬 '+t('dVegan')+'</span><span class="dt n">🍖 '+t('dNoMeat')+'</span>';
-  else { if(d.indexOf(' M ')>=0) o+='<span class="dt m">🍖 '+t('dMeat')+'</span>'; if(d.indexOf(' V ')>=0) o+='<span class="dt v">🥬 '+t('dVeg')+'</span>'; if(d.indexOf(' Q ')>=0) o+='<span class="dt q">🥬 '+t('dAsk')+'</span>'; }
-  if(d.indexOf(' F ')>=0) o+='<span class="dt f">⚠ '+t('dFish')+'</span>';
+  if(d.indexOf(' VG ')>=0) o+='<span class="dt dv">🥬 '+t('dVegan')+'</span><span class="dt dn">🍖 '+t('dNoMeat')+'</span>';
+  else { if(d.indexOf(' M ')>=0) o+='<span class="dt dm">🍖 '+t('dMeat')+'</span>'; if(d.indexOf(' V ')>=0) o+='<span class="dt dv">🥬 '+t('dVeg')+'</span>'; if(d.indexOf(' Q ')>=0) o+='<span class="dt dq">🥬 '+t('dAsk')+'</span>'; }
+  if(d.indexOf(' F ')>=0) o+='<span class="dt df">⚠ '+t('dFish')+'</span>';
   return '<div class="dts">'+o+'</div>'; }
 function isMeal(p){ return /Breakfast|Lunch|Dinner|早餐|午餐|晚餐/.test(p.time||''); }
 function mealWord(p){ var tm=p.time||''; return /Breakfast/.test(tm)?t('bfast'):/Lunch/.test(tm)?t('lunch'):t('dinner'); }
