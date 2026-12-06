@@ -89,6 +89,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px;border-radi
 .lbcred{color:#B4B2A9;font-size:16px;text-align:center;padding:10px 14px 16px}
 .phx{display:flex;flex-direction:column;gap:2px;background:#ddd}.phx img{width:100%;height:230px;object-fit:cover;display:block;background:#E7E2D6}
 .phm{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:10px 14px;color:#185FA5;font-size:16px}
+.hint{background:#FAEEDA;color:#633806;padding:8px 14px;font-size:16px}.optnote{background:#FAEEDA;border:1px solid #EF9F27;color:#633806;border-radius:10px;padding:10px 12px;margin-top:12px}
 .dl{list-style:none;padding:0;margin:8px 0}.dl li{padding:12px 4px;border-bottom:1px solid var(--line)}
 </style>
 </head>
@@ -133,11 +134,12 @@ var API_URL='https://script.google.com/macros/s/AKfycbwR5toCfG-7UeECIo8FpGuJMiAh
 
 <script>
 var MODE = 'vote', VOTERS = [], CLOSE = '', RKEY = '';
-var STATUS_ZH = {'In plan':'已排入','In plan (optional)':'已排入（可选）','Added 04/12':'04/12 新加','Fit in (proposed)':'建议加入','Optional':'可选','Alternative':'备选','Not fitted':'未排入','Pick one':'选一个'};
-var STATUS_COL = {'In plan':'#2E7D32','In plan (optional)':'#2E7D32','Added 04/12':'#1565C0','Fit in (proposed)':'#E65100','Optional':'#6A1B9A','Alternative':'#6A1B9A','Not fitted':'#757575','Pick one':'#AD1457'};
+var STATUS_ZH = {'In plan':'计划中','In plan (optional)':'计划中','Added 04/12':'计划中','Fit in (proposed)':'可加的','Optional':'可加的','Alternative':'可加的','Not fitted':'可加的','Pick one':'选一个'};
+var STATUS_EN = {'In plan':'In the plan','In plan (optional)':'In the plan','Added 04/12':'In the plan','Fit in (proposed)':'Could add','Optional':'Could add','Alternative':'Could add','Not fitted':'Could add','Pick one':'Pick one'};
+var STATUS_COL = {'In plan':'#2E7D32','In plan (optional)':'#2E7D32','Added 04/12':'#2E7D32','Fit in (proposed)':'#6A1B9A','Optional':'#6A1B9A','Alternative':'#6A1B9A','Not fitted':'#6A1B9A','Pick one':'#AD1457'};
 var T = {
- zh:{title:'京都·大阪 12月旅行投票',dates:'2026年12月19–29日',help:'一起选去哪里',who:'你是谁？',other:'其他（自己输入名字）',otherPh:'输入你的名字',ok:'确定',hiName:'你好',how:'每个地方点一下',mustL:'必去',mustD:'我很想去',niceL:'可以',niceD:'去不去都可以',skipL:'不去',skipD:'不太想去',howNote:'大约15分钟。每点一下就自动保存，可以随时停下，下次打开继续。',start:'开始',resume:'继续上次',dayBtn:'开始投票这一天',where:'📍 在哪里？',more:'详情 ▾',less:'收起 ▴',hi:'亮点',winter:'冬天会怎样',back:'‹ 上一个',skipFor:'先跳过 ›',saved:'已保存',pickTitle:'选一个',any:'都可以',review:'你的选择',skipped:'你选了“不去”的地方',none:'没有',unvoted:'还没投票',goVote:'去投票',noteQ:'还想去哪里？有什么意见？',notePh:'可以不写',done:'完成',thanks:'谢谢',closes:'投票截止',change:'修改我的投票',plan:'Zoey会在截止后发出最终行程。',days:'目录',mapOf:'地图',backVote:'‹ 返回投票',stop:'第{n}站',pickStop:'第{n}站 · 选一个',photo:'照片',results:'投票结果',voted:'已投',notesT:'大家的意见',nobody:'还没有人投票',change2:'换人',lang:'EN',fixed:'行程固定项目',offline:'网络不好，稍后会自动重新保存',opt:'方案',phAll:'全部照片 {n} 张 ▾',phLess:'收起 ▴',lgStop:'当天的景点',lgHotel:'住的酒店',myTrip:'我的行程',myTripSub:'看看每天你选了什么，点一下就能改。',unvotedN:'还有 {n} 个没投 › 去投票',notVoted:'还没投',detail:'看照片和详情 ›',paceChange:'改这一天的感觉 ›',chg:'改',mostSkip:'⚠ 大部分不去',changeAnytime:'08/12 之前随时可以回来改',paceQ:'这一天的安排，你觉得？',paceF:'太满了，想轻松一点',paceO:'刚好',paceM:'太松了，可以再加',paceNote:'想加什么？有什么意见？（可以不写）',pacePh:'例如：下午想去购物',nextDay:'下一天 ›',timeline:'今天的时间表',pace:'这一天'},
- en:{title:'Kyoto · Osaka trip vote',dates:'19–29/12/2026',help:'Help choose where we go',who:'Who are you?',other:'Others (type your name)',otherPh:'Type your name',ok:'OK',hiName:'Hi',how:'One tap per place',mustL:'Must',mustD:'I really want this',niceL:'Nice',niceD:'Happy either way',skipL:'Skip',skipD:'Rather not',howNote:'About 15 minutes. Every tap saves automatically, so you can stop and come back anytime.',start:'Start',resume:'Continue where I left off',dayBtn:'Vote this day',where:'📍 Where is this?',more:'More ▾',less:'Less ▴',hi:'Highlights',winter:'In winter',back:'‹ Back',skipFor:'Skip for now ›',saved:'Saved',pickTitle:'Pick one',any:'Any is fine',review:'Your choices',skipped:'Places you said “Skip” to',none:'None',unvoted:'Not voted yet',goVote:'Go vote',noteQ:'Anywhere else? Any comments?',notePh:'Optional',done:"I'm done",thanks:'Thank you',closes:'Voting closes',change:'Change my votes',plan:'Zoey will share the final plan after voting closes.',days:'Days',mapOf:'map',backVote:'‹ Back to voting',stop:'Stop {n}',pickStop:'Stop {n} · pick one',photo:'Photo',results:'Results',voted:'voted',notesT:'Comments',nobody:'No votes yet',change2:'Switch',lang:'中文',fixed:'Fixed',offline:'Connection is weak; votes will save again shortly',opt:'Option',phAll:'All {n} photos ▾',phLess:'Show fewer ▴',lgStop:'Stops',lgHotel:'Our hotel',myTrip:'My itinerary',myTripSub:'Check what you chose each day; tap to change.',unvotedN:'{n} not voted yet › Go vote',notVoted:'Not voted',detail:'Photos and details ›',paceChange:'Change how this day feels ›',chg:'change',mostSkip:'⚠ mostly skipped',changeAnytime:'You can come back and change anything until 08/12',paceQ:'How does this day feel?',paceF:'Too full, make it easier',paceO:'Just right',paceM:'Too light, add more',paceNote:'Anything to add or change? (optional)',pacePh:'For example: shopping in the afternoon',nextDay:'Next day ›',timeline:'Today’s timeline',pace:'This day'}
+ zh:{title:'京都·大阪 12月旅行投票',dates:'2026年12月19–29日',help:'一起选去哪里',who:'你是谁？',other:'其他（自己输入名字）',otherPh:'输入你的名字',ok:'确定',hiName:'你好',how:'每个地方点一下',mustL:'必去',mustD:'我很想去',niceL:'可以',niceD:'去不去都可以',skipL:'不去',skipD:'不太想去',howNote:'大约25–30分钟。每点一下就自动保存，可以随时停下，下次打开继续。',start:'开始',resume:'继续上次',dayBtn:'开始投票这一天',where:'📍 在哪里？',more:'详情 ▾',less:'收起 ▴',hi:'亮点',winter:'冬天会怎样',back:'‹ 上一个',skipFor:'先跳过 ›',saved:'已保存',pickTitle:'选一个',any:'都可以',review:'你的选择',skipped:'你选了“不去”的地方',none:'没有',unvoted:'还没投票',goVote:'去投票',noteQ:'还想去哪里？有什么意见？',notePh:'可以不写',done:'完成',thanks:'谢谢',closes:'投票截止',change:'修改我的投票',plan:'Zoey会把大家的选择整理成最终行程。之后想改，随时可以回来改。',days:'按天看',mapOf:'地图',backVote:'‹ 返回投票',stop:'第{n}站',pickStop:'第{n}站 · 选一个',photo:'照片',results:'投票结果',voted:'已投',notesT:'大家的意见',nobody:'还没有人投票',change2:'换人',lang:'EN',fixed:'行程固定项目',offline:'网络不好，稍后会自动重新保存',opt:'方案',phHint:'👆 点照片可以看大图',nfNote:'这一部分<b>可以不看</b>。有兴趣再看看，想去的点“必去”就好。',nfLook:'看看这些地方',nfSkip:'跳过，直接看我的行程 ›',phAll:'全部照片 {n} 张 ▾',phLess:'收起 ▴',lgStop:'当天的景点',lgHotel:'住的酒店',myTrip:'我的行程',myTripSub:'看看每天你选了什么，点一下就能改。',unvotedN:'还有 {n} 个没投 › 去投票',notVoted:'还没投',detail:'看照片和详情 ›',paceChange:'改这一天的感觉 ›',chg:'改',mostSkip:'⚠ 大部分不去',changeAnytime:'之后随时可以回来改',paceQ:'这一天的安排，你觉得？',paceF:'太满了，想轻松一点',paceO:'刚好',paceM:'太松了，可以再加',paceNote:'想加什么？有什么意见？（可以不写）',pacePh:'例如：下午想去购物',nextDay:'下一天 ›',timeline:'今天的时间表',pace:'这一天'},
+ en:{title:'Kyoto · Osaka trip vote',dates:'19–29/12/2026',help:'Help choose where we go',who:'Who are you?',other:'Others (type your name)',otherPh:'Type your name',ok:'OK',hiName:'Hi',how:'One tap per place',mustL:'Must',mustD:'I really want this',niceL:'Nice',niceD:'Happy either way',skipL:'Skip',skipD:'Rather not',howNote:'About 25–30 minutes. Every tap saves automatically, so you can stop and come back anytime.',start:'Start',resume:'Continue where I left off',dayBtn:'Vote this day',where:'📍 Where is this?',more:'More ▾',less:'Less ▴',hi:'Highlights',winter:'In winter',back:'‹ Back',skipFor:'Skip for now ›',saved:'Saved',pickTitle:'Pick one',any:'Any is fine',review:'Your choices',skipped:'Places you said “Skip” to',none:'None',unvoted:'Not voted yet',goVote:'Go vote',noteQ:'Anywhere else? Any comments?',notePh:'Optional',done:"I'm done",thanks:'Thank you',closes:'Voting closes',change:'Change my votes',plan:'Zoey will turn everyone’s choices into the final plan. You can come back and change anything later.',days:'Days',mapOf:'map',backVote:'‹ Back to voting',stop:'Stop {n}',pickStop:'Stop {n} · pick one',photo:'Photo',results:'Results',voted:'voted',notesT:'Comments',nobody:'No votes yet',change2:'Switch',lang:'中文',fixed:'Fixed',offline:'Connection is weak; votes will save again shortly',opt:'Option',phHint:'👆 Tap a photo to see it full screen',nfNote:'This part is <b>optional</b>. Have a look if you like; tap “Must” on anything you want.',nfLook:'See these places',nfSkip:'Skip to my itinerary ›',phAll:'All {n} photos ▾',phLess:'Show fewer ▴',lgStop:'Stops',lgHotel:'Our hotel',myTrip:'My itinerary',myTripSub:'Check what you chose each day; tap to change.',unvotedN:'{n} not voted yet › Go vote',notVoted:'Not voted',detail:'Photos and details ›',paceChange:'Change how this day feels ›',chg:'change',mostSkip:'⚠ mostly skipped',changeAnytime:'You can come back and change anything later',paceQ:'How does this day feel?',paceF:'Too full, make it easier',paceO:'Just right',paceM:'Too light, add more',paceNote:'Anything to add or change? (optional)',pacePh:'For example: shopping in the afternoon',nextDay:'Next day ›',timeline:'Today’s timeline',pace:'This day'}
 };
 var S = {lang:'zh', voter:'', votes:{}, note:'', i:0, seq:[], data:null, queue:[]};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
@@ -182,10 +184,11 @@ function buildSeq(){
 }
 function itemKey(s){return s.type==='place'?s.p.id:s.type==='pick'?'pick:'+s.group:null;}
 function voteable(){return S.seq.filter(function(s){return s.type==='place'||s.type==='pick';});}
-function countDone(){return voteable().filter(function(s){return S.votes[itemKey(s)];}).length;}
+function coreVoteable(){return voteable().filter(function(s){return s.day&&s.day.day!=='Not fitted';});}
+function countDone(){return coreVoteable().filter(function(s){return S.votes[itemKey(s)];}).length;}
 
 function topBar(){
-  var tot=voteable().length, dn=countDone();
+  var tot=coreVoteable().length, dn=countDone();
   return '<div class="top"><span class="who">'+esc(S.voter)+' · '+dn+' / '+tot+'</span><button onclick="openDays()">'+t('days')+'</button><button onclick="toggleLang()">'+t('lang')+'</button></div><div class="prog"><div style="width:'+(tot?Math.round(dn*100/tot):0)+'%"></div></div>';
 }
 function toggleLang(){S.lang=S.lang==='zh'?'en':'zh';ls('tv_lang',S.lang);rerender();}
@@ -207,12 +210,12 @@ function renderIntro(){
   S.screen='intro';
   var dn=countDone();
   var h=topBar()+'<div class="wrap"><h1>'+t('hiName')+(S.lang==='zh'?'，':', ')+esc(S.voter)+(S.lang==='zh'?'！':'!')+'</h1><p class="sub"><a href="#" onclick="switchVoter();return false;">'+t('change2')+'</a></p><h2 style="margin-top:12px">'+t('how')+'</h2>'+
-   '<p><b style="color:var(--must)">'+t('mustL')+'</b> — '+t('mustD')+'<br><b>'+t('niceL')+'</b> — '+t('niceD')+'<br><b style="color:var(--skip)">'+t('skipL')+'</b> — '+t('skipD')+'</p><p class="sub">'+t('howNote')+'</p><p class="sub">'+t('closes')+' '+CLOSE+'</p>';
-  if(dn>0) h+='<button class="btn pri" onclick="goFirstUnvoted()">'+t('resume')+' ('+dn+' / '+voteable().length+')</button><button class="btn" onclick="go(0)">'+t('start')+'</button>';
+   '<p><b style="color:var(--must)">'+t('mustL')+'</b> — '+t('mustD')+'<br><b>'+t('niceL')+'</b> — '+t('niceD')+'<br><b style="color:var(--skip)">'+t('skipL')+'</b> — '+t('skipD')+'</p><p class="sub">'+t('howNote')+'</p>';
+  if(dn>0) h+='<button class="btn pri" onclick="goFirstUnvoted()">'+t('resume')+' ('+dn+' / '+coreVoteable().length+')</button><button class="btn" onclick="go(0)">'+t('start')+'</button>';
   else h+='<button class="btn pri" onclick="go(0)">'+t('start')+'</button>';
   app.innerHTML=h+'</div>';
 }
-function goFirstUnvoted(){for(var i=0;i<S.seq.length;i++){var k=itemKey(S.seq[i]);if(k&&!S.votes[k]){go(i);return;}}go(S.seq.length-1);}
+function goFirstUnvoted(){for(var i=0;i<S.seq.length;i++){var s=S.seq[i],k=itemKey(s);if(k&&!S.votes[k]&&s.day&&s.day.day!=='Not fitted'){go(i);return;}}go(S.seq.length-1);}
 function go(i){if(S.seq[S.i]&&S.seq[S.i].type==='pace')savePaceNote();S.i=Math.max(0,Math.min(i,S.seq.length-1));S.screen='flow';render();window.scrollTo(0,0);}
 
 function photosHtml(p){
@@ -220,11 +223,12 @@ function photosHtml(p){
   var more=all.length>3, ex=more&&ls('tv_expand')==='1', h;
   if(ex) h='<div class="phx">'+all.map(function(u,i){return '<img loading="lazy" src="'+esc(u)+'" alt="" onclick="lbOpen(\''+p.id+'\','+i+')">';}).join('')+'</div>';
   else { var ph=all.slice(0,3); h='<div class="ph n'+ph.length+'">'+ph.map(function(u,i){return '<img loading="lazy" src="'+esc(u)+'" alt="" onclick="lbOpen(\''+p.id+'\','+i+')">';}).join('')+'</div>'; }
+  if(ls('tv_hint')!=='1') h+='<div class="hint">'+t('phHint')+'</div>';
   if(more) h+='<button class="phm" onclick="togglePhotos()">'+(ex?t('phLess'):t('phAll',all.length))+'</button>';
   return h;
 }
 function togglePhotos(){ ls('tv_expand', ls('tv_expand')==='1'?'0':'1'); var y=window.scrollY; render(); window.scrollTo(0,y); }
-function chip(st){return '<span class="chip" style="background:'+(STATUS_COL[st]||'#757575')+'">'+esc(S.lang==='zh'?(STATUS_ZH[st]||st):st)+'</span>';}
+function chip(st){return '<span class="chip" style="background:'+(STATUS_COL[st]||'#757575')+'">'+esc(S.lang==='zh'?(STATUS_ZH[st]||st):(STATUS_EN[st]||st))+'</span>';}
 function dayLabel(d){return S.lang==='zh'?d.label_zh:d.day;}
 function subName(p){return S.lang==='zh'?(p.name_en+(p.jp&&p.jp!==p.name_en?' · '+p.jp:'')):p.name_zh;}
 function lines(s){return String(s||'').split('\n').filter(function(x){return x;});}
@@ -244,7 +248,7 @@ function render(){
       if(nf) h+='<li><b>#'+p.stop+'</b><span>'+nm+'</span></li>';
       else { h+='<li><span class="tm">'+esc(S.lang==='zh'?(p.time_zh||p.time):p.time)+'</span><span><b>'+p.stop+'</b> '+nm+'</span></li>'; logiRows(p.stop); }
     });
-    h+='</ul><button class="btn pri" onclick="go(S.i+1)">'+t('dayBtn')+'</button>'+navHtml()+'</div>';
+    h+='</ul>'+(nf?'<div class="optnote">'+t('nfNote')+'</div><button class="btn pri" onclick="go(S.i+1)">'+t('nfLook')+'</button><button class="btn" onclick="go(S.seq.length-1)">'+t('nfSkip')+'</button>':'<button class="btn pri" onclick="go(S.i+1)">'+t('dayBtn')+'</button>')+navHtml()+'</div>';
     app.innerHTML=h; drawMap('dayMap',ps,null); return;
   }
   if(s.type==='place'){
@@ -275,16 +279,16 @@ function render(){
 }
 function reviewHtml(){
   var c={M:0,N:0,S:0}, un=0;
-  voteable().forEach(function(x){var v=S.votes[itemKey(x)]; if(!v) un++; else if(x.type==='place') c[v]=(c[v]||0)+1;});
+  voteable().forEach(function(x){var v=S.votes[itemKey(x)]; if(!v){ if(x.day.day!=='Not fitted') un++; } else if(x.type==='place') c[v]=(c[v]||0)+1;});
   var h='<h1>'+t('myTrip')+'</h1><p class="sub">'+t('myTripSub')+'</p><div class="stat"><div style="background:var(--mustbg);color:var(--must)">'+t('mustL')+' '+c.M+'</div><div style="background:var(--nicebg)">'+t('niceL')+' '+c.N+'</div><div style="background:var(--skipbg);color:var(--skip)">'+t('skipL')+' '+c.S+'</div></div>';
   if(un) h+='<button class="btn unv" onclick="goFirstUnvoted()">'+t('unvotedN',un)+'</button>';
   var days=[]; S.seq.forEach(function(s,i){ if(s.type==='day') days.push({d:s.day,i:i,items:[]}); else if(days.length&&s.type!=='review') days[days.length-1].items.push({s:s,i:i}); });
-  if(!S.open){ S.open={}; for(var a=0;a<days.length;a++){ if(days[a].items.some(function(x){var k=itemKey(x.s);return k&&!S.votes[k];})){ S.open[days[a].d.day]=1; break; } } }
+  if(!S.open){ S.open={}; for(var a=0;a<days.length;a++){ if(days[a].d.day!=='Not fitted'&&days[a].items.some(function(x){var k=itemKey(x.s);return k&&!S.votes[k];})){ S.open[days[a].d.day]=1; break; } } }
   days.forEach(function(D){
     var dk=D.d.day, nf=dk==='Not fitted', open=!!S.open[dk], m=0,sk=0,pv=0,nu=0;
     D.items.forEach(function(x){ var k=itemKey(x.s); if(!k) return; var v=S.votes[k]; if(!v){nu++;return;} if(x.s.type==='place'){pv++; if(v==='M')m++; if(v==='S')sk++;} });
     var warn=pv>=2&&sk>pv/2;
-    var sum=open?'':(nu?'<span class="nv">'+t('notVoted')+' '+nu+'</span> ':'')+(pv?t('mustL')+' '+m+' · '+t('skipL')+' '+sk:'')+(warn?' <span style="color:var(--skip)">'+t('mostSkip')+'</span>':'');
+    var sum=open?'':(nu&&!nf?'<span class="nv">'+t('notVoted')+' '+nu+'</span> ':'')+(pv?t('mustL')+' '+m+' · '+t('skipL')+' '+sk:'')+(warn?' <span style="color:var(--skip)">'+t('mostSkip')+'</span>':'');
     h+='<div class="rd"><div class="rdh" onclick="toggleDay(\''+dk+'\')"><div class="rdt"><span>'+esc(dayLabel(D.d))+' · '+esc(tx(D.d,'title'))+'</span><span class="arr">'+(open?'▾':'▸')+'</span></div>'+(sum?'<div class="rds">'+sum+'</div>':'')+'</div>';
     if(open){
       var extras=[];
@@ -293,7 +297,7 @@ function reviewHtml(){
       if(extras.length) h+='<div class="rdx">'+extras.map(esc).join('<br>')+'</div>';
       D.items.forEach(function(x){
         if(x.s.type==='place'){ var p=x.s.p, v=S.votes[p.id]||'';
-          h+='<div class="rr2'+(v==='S'?' sk':'')+'"><div class="nm"><b>'+(nf?'#':'')+p.stop+'</b> <span>'+esc(tx(p,'name'))+'</span>'+(v?'':' <span class="nv">'+t('notVoted')+'</span>')+'</div><div class="seg">'+
+          h+='<div class="rr2'+(v==='S'?' sk':'')+'"><div class="nm"><b>'+(nf?'#':'')+p.stop+'</b> <span>'+esc(tx(p,'name'))+'</span>'+(v||nf?'':' <span class="nv">'+t('notVoted')+'</span>')+'</div><div class="seg">'+
             ['M','N','S'].map(function(o){return '<button class="'+o+(v===o?' sel':'')+'" onclick="reviewVote(\''+p.id+'\',\''+o+'\')">'+(v===o?'✓ ':'')+t({M:'mustL',N:'niceL',S:'skipL'}[o])+'</button>';}).join('')+'</div></div>';
         }
         if(x.s.type==='pick'){ h+='<div class="rr2"><a href="#" onclick="go('+x.i+');return false;">'+esc(pickTitle(x.s))+' · '+t('chg')+' ›</a></div>'; }
@@ -327,7 +331,7 @@ function voteRaw(k,v){ S.votes[k]=v; ls('tv_votes_'+S.voter,JSON.stringify(S.vot
 function navHtml(){return '<div class="nav"><a href="#" onclick="go(S.i-1);return false;" style="visibility:'+(S.i>0?'visible':'hidden')+'">'+t('back')+'</a>'+(S.seq[S.i].type!=='review'&&S.seq[S.i].type!=='day'?'<a href="#" onclick="go(S.i+1);return false;">'+t('skipFor')+'</a>':'')+'</div>';}
 function toggleMore(){var m=document.getElementById('more');m.classList.toggle('on');document.getElementById('mbtn').textContent=m.classList.contains('on')?t('less'):t('more');}
 
-function vote(k,v){
+function vote(k,v){ ls('tv_hint','1');
   S.votes[k]=v; ls('tv_votes_'+S.voter,JSON.stringify(S.votes)); S.queue.push([k,v]); ls('tv_queue',JSON.stringify(S.queue)); flush();
   var lab = v==='M'?t('mustL'):v==='N'?t('niceL'):v==='S'?t('skipL'):v==='any'?t('any'):'✓';
   toast('✓ '+t('saved')+' · '+lab);
@@ -340,7 +344,7 @@ function flush(){
    .withFailureHandler(function(){S.flushing=false;toast(t('offline'));setTimeout(flush,5000);}).saveVotes(S.voter,batch);
 }
 function finish(){var n=document.getElementById('note').value.trim(); if(n!==S.note){S.note=n;google.script.run.saveNote(S.voter,n);} renderDone();}
-function renderDone(){S.screen='done';app.innerHTML=topBar()+'<div class="wrap" style="text-align:center;padding-top:40px"><div style="font-size:44px">🎉</div><h1>'+t('thanks')+(S.lang==='zh'?'，':', ')+esc(S.voter)+(S.lang==='zh'?'！':'!')+'</h1><p class="sub">'+t('closes')+' '+CLOSE+(S.lang==='zh'?'。':'. ')+t('plan')+'</p><button class="btn" onclick="go(0)">'+t('change')+'</button></div>';}
+function renderDone(){S.screen='done';app.innerHTML=topBar()+'<div class="wrap" style="text-align:center;padding-top:40px"><div style="font-size:44px">🎉</div><h1>'+t('thanks')+(S.lang==='zh'?'，':', ')+esc(S.voter)+(S.lang==='zh'?'！':'!')+'</h1><p class="sub">'+t('plan')+'</p><button class="btn" onclick="go(0)">'+t('change')+'</button></div>';}
 
 function openDays(){
   if(MODE==='results') return;
@@ -384,7 +388,7 @@ function openMap(id){
 function closeMap(){document.getElementById('mapModal').classList.remove('on');}
 var LB={p:null,i:0};
 function lbShow(){ var n=LB.p.photos.length; document.getElementById('lbImg').src=LB.p.photos[LB.i]; document.getElementById('lbTitle').textContent=tx(LB.p,'name')+' · '+(LB.i+1)+' / '+n; var c=(LB.p.pcred||[])[LB.i]||''; document.getElementById('lbCred').textContent=c?t('photo')+'：'+c:''; document.querySelectorAll('.lbnav').forEach(function(b){b.style.display=n>1?'':'none';}); }
-function lbOpen(id,i){LB.p=S.data.places.filter(function(x){return x.id===id;})[0];LB.i=i;lbShow();document.getElementById('lb').classList.add('on');}
+function lbOpen(id,i){ls('tv_hint','1');LB.p=S.data.places.filter(function(x){return x.id===id;})[0];LB.i=i;lbShow();document.getElementById('lb').classList.add('on');}
 function lbStep(d){var n=LB.p.photos.length;LB.i=(LB.i+d+n)%n;lbShow();}
 (function(){ var x0=null,y0=null,multi=false; var el=document.getElementById('lbWrap');
   el.addEventListener('touchstart',function(e){ multi=e.touches.length>1; if(!multi){x0=e.touches[0].clientX;y0=e.touches[0].clientY;} },{passive:true});
