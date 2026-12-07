@@ -248,11 +248,11 @@ function go(i){if(S.seq[S.i]&&S.seq[S.i].type==='pace')savePaceNote();var dir=(S
 
 function photosHtml(p){
   var all=p.photos||[]; if(!all.length) return '';
-  var more=all.length>3, ex=more&&ls('tv_expand')==='1', h;
+  var more=all.length>3, ex=all.length>1&&ls('tv_expand')==='1', h;
   if(ex) h='<div class="phx">'+all.map(function(u,i){return '<img loading="lazy" src="'+esc(u)+'" alt="" onclick="lbOpen(\''+p.id+'\','+i+')">';}).join('')+'</div>';
   else { var ph=all.slice(0,3); h='<div class="ph n'+ph.length+'">'+ph.map(function(u,i){return '<img loading="lazy" src="'+esc(u)+'" alt="" onclick="lbOpen(\''+p.id+'\','+i+')">';}).join('')+'</div>'; }
   if(ls('tv_hint')!=='1') h+='<div class="hint">'+t('phHint')+'</div>';
-  if(more) h+='<button class="phm" onclick="togglePhotos()">'+(ex?t('phLess'):t('phAll',all.length))+'</button>';
+  if(more||ex) h+='<button class="phm" onclick="togglePhotos()">'+(ex?t('phLess'):t('phAll',all.length))+'</button>';
   return h;
 }
 function togglePhotos(){ ls('tv_expand', ls('tv_expand')==='1'?'0':'1'); var y=window.scrollY; render(); window.scrollTo(0,y); }
