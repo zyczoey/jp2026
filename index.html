@@ -89,7 +89,8 @@ body{padding-bottom:84px}
 .lang{min-height:40px;border:0;border-radius:10px;padding:0 12px;background:rgba(255,255,255,.18);color:#fff;font-size:16px}
 .me{background:none;border:0;color:#fff;font-size:16px;text-decoration:underline;padding:4px}
 .mapb{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:16px;padding:0 14px;margin:10px 0}
-#map{height:300px;border-radius:14px;margin:6px 0 10px;display:none;position:relative;z-index:0;isolation:isolate}#map.on{display:block}
+#mapw{background:#fff;padding:0 10px 8px;border-bottom:1px solid var(--line)}#mapw.off{display:none}#map{height:170px;border-radius:12px;position:relative;z-index:0;isolation:isolate}
+.num{display:inline-block;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:#B3261E;color:#fff;font-weight:700;font-size:15px;text-align:center;margin-bottom:4px}
 .pin{background:var(--red,#B3261E);color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;font-weight:700;font-size:15px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .pin.h{background:#1F3A33;border-radius:8px;width:30px}
 .pace{display:block;width:100%;min-height:50px;margin:8px 0;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:17px}.pace.on{background:var(--g);color:#fff;border-color:var(--g)}
@@ -99,7 +100,7 @@ body{padding-bottom:84px}
 .st{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.st a{flex:1;min-width:140px;text-align:center;min-height:44px;line-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:#0F6E56;text-decoration:none}
 .live{background:#E8F0EC;border-radius:10px;padding:8px 10px;margin:8px 0}
 </style></head><body>
-<div class="top"><div class="bar"><b id="ttl">京都·大阪 12/2026</b><span><span id="cnt"></span> <button class="me" id="meBtn" onclick="pickName(true)"></button> <button class="lang" onclick="setLang()" id="langBtn">EN</button></span></div><div class="tabs" id="tabs"></div></div>
+<div class="top"><div class="bar"><b id="ttl">京都·大阪 12/2026</b><span><span id="cnt"></span> <button class="me" id="meBtn" onclick="pickName(true)"></button> <button class="lang" onclick="setLang()" id="langBtn">EN</button></span></div><div class="tabs" id="tabs"></div><div id="mapw"><div id="map"></div></div></div>
 <div class="wrap" id="app"></div>
 <div class="bn" id="bn"></div>
 <div class="tx" id="tx" onclick="this.classList.remove('on')"></div>
@@ -206,14 +207,13 @@ var MAP=null;
 function dayPage(){var d=DATA.days[S.d],h='<div class="dh"><div class="lab">'+e(zh()?d.label:d.day)+'</div><h1>'+e(zh()?d.title:d.title_en)+'</h1><div class="area">'+e(zh()?d.area:d.area_en)+'</div></div>';
  if(S.noBack===false&&S.queue.length&&!navigator.onLine)h+='<div class="warnb">'+t('offline')+'</div>';
  if(S.d===0)h+='<div class="hint">'+t('hint')+'</div>';
- h+='<button class="mapb" onclick="toggleMap()">'+(S.mapOn?t('mapHide'):t('map'))+'</button><div id="map"'+(S.mapOn?' class="on"':'')+'></div>';
- d.rows.forEach(function(r){var tm=zh()?r.t:r.te;h+='<div class="row"><div class="tm">'+e(tm)+'</div>'+(r.L?'<div class="lg">'+e(zh()?r.L:r.Le)+'</div>':r.MEAL?mealCard(r):r.G?groupCard(r):placeCard(r))+'</div>';});
+ 
+ var num=0;d.rows.forEach(function(r){var tm=zh()?r.t:r.te,nb='';if(r.id||r.MEAL){num++;nb='<span class="num">'+num+'</span><br>';}h+='<div class="row"><div class="tm">'+nb+e(tm)+'</div>'+(r.L?'<div class="lg">'+e(zh()?r.L:r.Le)+'</div>':r.MEAL?mealCard(r):r.G?groupCard(r):placeCard(r))+'</div>';});
  var pc=S.votes['pace:'+d.day]||'';h+='<h2 style="margin-top:18px">'+t('paceQ')+'</h2>'+[['F','paceF'],['O','paceO'],['M','paceM']].map(function(x){return '<button class="pace'+(pc===x[0]?' on':'')+'" onclick="setPace(\''+d.day+'\',\''+x[0]+'\')">'+(pc===x[0]?'✓ ':'')+t(x[1])+'</button>';}).join('');
- if(S.d===N()-1)h+='<h2 style="margin-top:18px">'+t('note')+'</h2><textarea id="noteBox" class="inp" style="min-height:90px">'+e(S.note||'')+'</textarea><button class="cp" style="margin-top:6px" onclick="saveNote()">'+t('noteSave')+'</button>';
  h+='<button class="nxt" onclick="go('+(S.d+1)+')">'+(S.d<N()-1?t('next'):t('toOut'))+'</button>';return h;}
 function saveNote(){var v=document.getElementById('noteBox').value.trim();S.note=v;call({api:'note',voter:S.voter,note:v}).then(function(){toast(t('saved'));}).catch(function(){toast(t('offline'));});}
 function toggleMap(){S.mapOn=!S.mapOn;var y=window.scrollY;render();window.scrollTo(0,y);}
-function drawMap(){var el=document.getElementById('map');if(!el||!S.mapOn||!window.L)return;var d=DATA.days[S.d];if(MAP){MAP.remove();MAP=null;}
+function drawMap(){var el=document.getElementById('map');if(!el||!window.L)return;var d=DATA.days[S.d],sig=S.d+S.lang;if(MAP&&S.mapSig===sig){MAP.invalidateSize();return;}S.mapSig=sig;if(MAP){MAP.remove();MAP=null;}
  MAP=L.map(el,{zoomControl:true});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(MAP);var pts=[],n=0;
  d.rows.forEach(function(r){var ids=r.id?[r.id]:(r.MEAL?r.opts:[]);if(!ids.length)return;n++;ids.forEach(function(id){var p=P(id);if(p&&p.lat!==undefined&&p.lat!==''){pts.push([p.lat,p.lng]);L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="pin">'+n+'</div>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(MAP).bindTooltip(tx(p,'name'));}});});
  d.hotels.forEach(function(k){var hh=DATA.hotels[k];pts.push([hh[2],hh[3]]);L.marker([hh[2],hh[3]],{icon:L.divIcon({className:'',html:'<div class="pin h">🏨</div>',iconSize:[30,28],iconAnchor:[15,14]})}).addTo(MAP).bindTooltip(zh()?hh[0]:hh[1]);});
@@ -326,7 +326,7 @@ function closeLB(){document.getElementById('lb').classList.remove('on');document
 
 /* ---------- name picker ---------- */
 function pickName(force){if(force===true){S.voter='';}if(S.voter){render();return;}
- document.getElementById('tabs').innerHTML='';document.getElementById('bn').innerHTML='';document.getElementById('cnt').textContent='';document.getElementById('meBtn').textContent='';
+ document.getElementById('tabs').innerHTML='';document.getElementById('mapw').className='off';document.getElementById('bn').innerHTML='';document.getElementById('cnt').textContent='';document.getElementById('meBtn').textContent='';
  document.getElementById('app').innerHTML='<div class="dh"><h1>'+t('hello')+'</h1><div class="area">'+t('helloSub')+'</div></div><div class="who-pick">'+DATA.voters.map(function(v){return '<button class="tg" onclick="setVoter(\''+v+'\')">'+e(v)+'</button>';}).join('')+'</div>';}
 function setVoter(v){S.voter=v;ls('tv_voter',v);loadMine();S.d=0;render();window.scrollTo(0,0);}
 function setLang(){S.lang=zh()?'en':'zh';ls('tv_lang',S.lang);if(MODE==='results')renderResults();else if(!S.voter)pickName();else{var y=window.scrollY;render();window.scrollTo(0,y);}}
@@ -340,11 +340,11 @@ function render(){if(!S.voter){pickName();return;}
  document.getElementById('tabs').innerHTML=S.d<n?DATA.days.map(function(d,i){var dm=d.day.split(' ')[1],wd=zh()?(d.label.match(/（(.)）/)||['',''])[1]:d.day.split(' ')[0];return '<button class="dc'+(i===S.d?' on':'')+'" onclick="go('+i+')">'+tf('day',{n:i+1})+'<small>'+dm+' '+wd+'</small></button>';}).join(''):'';
  document.getElementById('bn').innerHTML=[['📅',S.lastDay],['➕',n],['✈️',n+1],['🏨',n+2],['💰',n+3]].map(function(x,j){return '<button class="bi'+(sec===j?' on':'')+'" onclick="go('+x[1]+')"><b>'+x[0]+'</b>'+t('nav')[j]+'</button>';}).join('');
  var h=S.d<n?dayPage():S.d===n?outPage():S.d===n+1?flightPage():S.d===n+2?hotelPage():spendPage();
- document.getElementById('app').innerHTML=h;if(S.d<n&&S.mapOn)setTimeout(drawMap,30);else if(MAP){MAP.remove();MAP=null;}}
+ document.getElementById('mapw').className=S.d<n?'':'off';document.getElementById('app').innerHTML=h;if(S.d<n)setTimeout(drawMap,30);}
 
 /* ---------- results (Zoey only) ---------- */
 var MODE='app',RES=null;
-function renderResults(){document.getElementById('langBtn').textContent=zh()?'EN':'中文';document.getElementById('tabs').innerHTML='';document.getElementById('bn').innerHTML='';document.body.style.paddingBottom='20px';
+function renderResults(){document.getElementById('mapw').className='off';document.getElementById('langBtn').textContent=zh()?'EN':'中文';document.getElementById('tabs').innerHTML='';document.getElementById('bn').innerHTML='';document.body.style.paddingBottom='20px';
  if(!RES){document.getElementById('app').innerHTML='<div class="why">…</div>';return;}
  var V={},who={};RES.votes.forEach(function(r){var v=r[0],k=r[1],x=r[2];if(!x)return;(V[k]=V[k]||{})[v]=x;who[v]=who[v]||{};who[v][k]=x;});
  var h='<div class="dh"><h1>'+t('resT')+'</h1></div><div class="sec"><h2>'+t('resWho')+'</h2>';var tot=countVotesFor({})[1];
