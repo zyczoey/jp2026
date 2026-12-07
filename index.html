@@ -428,6 +428,17 @@ function personalDay(dk){
   function flush(){ if(free.length){ rows.push(['','☕ '+t('freeTime')+'（'+t('skippedW')+free.join('、')+'）','free']); free=[]; } }
   function logiRows(after){ logi.filter(function(x){return x[0]===after;}).forEach(function(x){ flush(); rows.push([S.lang==='zh'?x[1]:x[2], S.lang==='zh'?x[3]:x[4],'lg']); }); }
   var bc=bfChoice(dk); if(bc) rows.push([t('bfast'),bc,'bf']);
+  var adds=S.data.places.filter(function(p){return p.adds&&p.adds.indexOf(dk)>=0&&(S.votes[p.id]==='M'||S.votes[p.id]==='N')&&addHome(p)===dk;});
+  var plan=S.data.places.filter(function(p){return p.day===dk&&!p.opt&&p.stop&&p.lat!==''&&!p.group&&!p.bfast;}), at={}, evening=[], hk=false;
+  adds.forEach(function(a){
+    if(a.id==='hello-kitty-haruka'){ hk=true; return; }
+    if(a.near||a.lat===''){ evening.push(a); return; }
+    var best=null,bd=1e9,sk=null,sd=1e9; plan.forEach(function(q){ var d=Math.sqrt(Math.pow(q.lat-a.lat,2)+Math.pow((q.lng-a.lng)*0.82,2))*111; if(d<bd){bd=d;best=q;} if(S.votes[q.id]==='S'&&d<sd){sd=d;sk=q;} });
+    if(sk&&sd<1.5) best=sk;
+    if(!best){ evening.push(a); return; } (at[best.stop]=at[best.stop]||[]).push(a);
+  });
+  function addRows(stop,skipped,tm){ (at[stop]||[]).forEach(function(a){ var zh=S.lang==='zh', o=zh?'（':' (', c=zh?'）':')'; rows.push([skipped?tm:(zh?'接着':'Then'),'＋ '+tx(a,'name')+o+(skipped?(zh?'代替':'instead of ')+skipped:t('addMine'))+c,'add']); }); }
+  if(hk) logi=logi.map(function(x){ return /HARUKA/.test(x[3])?[x[0],x[1],x[2],x[3].replace('坐HARUKA','＋ 坐Hello Kitty HARUKA'),x[4].replace('HARUKA','+ Hello Kitty HARUKA')]:x; });
   logiRows(0);
   S.data.places.filter(function(p){return p.day===dk;}).forEach(function(p){
     if(p.opt||!p.stop||seen[p.stop]) return; seen[p.stop]=1;
@@ -437,11 +448,11 @@ function personalDay(dk){
       var title=p.group==='kobe'?(S.lang==='zh'?'神户牛午餐':'Kobe beef lunch'):tx(p,'name');
       flush(); rows.push([tm, o?tx(o,'name'):title+'：'+(v==='any'?t('any'):t('notChosen')),'']); logiRows(p.stop); return; }
     var v2=S.votes[p.id];
-    if(v2==='S'){ if(isMeal(p)){ flush(); rows.push([tm, t('decideLater')+'（'+t('skippedW')+tx(p,'name')+'）','free']); } else free.push(tx(p,'name')); logiRows(p.stop); return; }
-    flush(); rows.push([tm, p.stop+' '+tx(p,'name')+(v2?'':'（'+t('notVoted')+'）'), v2?'':'nv2']); logiRows(p.stop);
+    if(v2==='S'){ if(isMeal(p)){ flush(); rows.push([tm, t('decideLater')+'（'+t('skippedW')+tx(p,'name')+'）','free']); addRows(p.stop); } else if(at[p.stop]){ flush(); addRows(p.stop,tx(p,'name'),tm); } else free.push(tx(p,'name')); logiRows(p.stop); return; }
+    flush(); rows.push([tm, p.stop+' '+tx(p,'name')+(v2?'':'（'+t('notVoted')+'）'), v2?'':'nv2']); addRows(p.stop); logiRows(p.stop);
   });
   flush();
-  S.data.places.filter(function(p){return p.adds&&p.adds.indexOf(dk)>=0&&(S.votes[p.id]==='M'||S.votes[p.id]==='N')&&addHome(p)===dk;}).forEach(function(p){ rows.push(['','＋ '+tx(p,'name')+'（'+t('addMine')+'）','add']); });
+  evening.forEach(function(p){ var zh=S.lang==='zh'; rows.push([zh?'晚上（酒店附近）':'Evening (near the hotel)','＋ '+tx(p,'name')+(zh?'（':' (')+t('addMine')+(zh?'）':')'),'add']); });
   if(dk==='Sat 19/12') rows.unshift(['03:05','✈️ Scoot TR880 '+(S.lang==='zh'?'新加坡 → 关西机场（10:15到）':'Singapore → Kansai (lands 10:15)'),'fly']);
   var L=dayLoad(dk);
   return '<ul class="tl ptl">'+rows.map(function(r){return '<li class="'+r[2]+'"><span class="tm">'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></li>';}).join('')+'</ul>'
