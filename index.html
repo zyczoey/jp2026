@@ -175,7 +175,7 @@ function backMissing(err){if(err&&/unknown|bad/.test(err.message)){S.noBack=true
 
 /* ---------- votes ---------- */
 function loadMine(){S.votes=JSON.parse(ls('tv_votes_'+S.voter)||'{}');S.queue=JSON.parse(ls('tv_queue')||'[]').filter(function(q){return q[0]===S.voter;});
- call({api:'my',voter:S.voter}).then(function(r){var v=r.votes||{};Object.keys(v).forEach(function(k){if(S.votes[k]===undefined)S.votes[k]=v[k];});S.note=S.note||r.note||'';keepVotes();rerender();}).catch(function(){});}
+ call({api:'my',voter:S.voter}).then(function(r){var v=r.votes||{},pend={};S.queue.forEach(function(q){pend[q[1]]=1;});Object.keys(v).forEach(function(k){if(!pend[k])S.votes[k]=v[k];});S.note=S.note||r.note||'';keepVotes();rerender();}).catch(function(){});}
 function keepVotes(){ls('tv_votes_'+S.voter,JSON.stringify(S.votes));}
 function setVote(k,v){S.votes[k]=v;keepVotes();S.queue.push([S.voter,k,v]);ls('tv_queue',JSON.stringify(S.queue));flush();}
 var flushing=false;
