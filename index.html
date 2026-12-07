@@ -280,12 +280,13 @@ function snap(){var f=document.getElementById('rcFile');f.value='';f.click();}
 function shrink(file,cb){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.75));};im.src=rd.result;};rd.readAsDataURL(file);}
 function gotPhoto(inp){var file=inp.files&&inp.files[0];if(!file)return;shrink(file,function(u){S.rc={img:u,state:'wait',amt:0,url:''};keepForm();
  if(S.noBack){S.rc.state='no';keepForm();return;}
- post({api:'receipt',img:u,who:S.voter}).then(function(r){S.rc.url=r.url||'';S.rc.amt=+r.amount||0;S.rc.state=S.rc.amt?'ok':'no';keepForm();if(S.rc.amt){var a=document.getElementById('spA');S.sp.cur='¥';if(a){a.value=S.rc.amt;a.classList.add('hl');conv();}}})
- .catch(function(err){backMissing(err);S.rc.state='no';keepForm();});});}
+ var rc=S.rc;rc.saveP=post({api:'rcsave',img:u,who:S.voter}).then(function(r){rc.url=r.url||'';return rc.url;}).catch(function(){return '';});
+ post({api:'rcread',img:u}).then(function(r){if(S.rc!==rc)return;rc.amt=+r.amount||0;rc.state=rc.amt?'ok':'no';keepForm();if(rc.amt){var a=document.getElementById('spA');S.sp.cur='¥';if(a){a.value=rc.amt;a.classList.add('hl');conv();}}})
+ .catch(function(err){backMissing(err);if(S.rc===rc){rc.state='no';keepForm();}});});}
 function spAdd(){var a=parseFloat(document.getElementById('spA').value),w=document.getElementById('spW').value.trim();if(!a||!S.sp.f.length)return;
- var x={id:'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),day:todayDay(),w:w,c:S.sp.c,a:a,cur:S.sp.cur,by:S.sp.by||guessMe(),f:S.sp.f.slice(),img:S.rc.url||'',who:S.voter};
+ var x={id:'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),day:todayDay(),w:w,c:S.sp.c,a:a,cur:S.sp.cur,by:S.sp.by||guessMe(),f:S.sp.f.slice(),img:S.rc.url||'',who:S.voter},sp=S.rc.saveP;
  S.exps.unshift(x);S.rc={img:'',state:'',amt:0};ls('tv_exps',JSON.stringify(S.exps));
- if(!S.noBack)call({api:'addexp',e:JSON.stringify(x)}).then(function(){toast(t('saved'));}).catch(function(err){backMissing(err);});
+ if(!S.noBack)(x.img||!sp?Promise.resolve():sp.then(function(u){if(u){x.img=u;ls('tv_exps',JSON.stringify(S.exps));}})).then(function(){return call({api:'addexp',e:JSON.stringify(x)});}).then(function(){toast(t('saved'));}).catch(function(err){backMissing(err);});
  document.getElementById('spA').value='';document.getElementById('spW').value='';keepForm();}
 function spDel(id){if(!confirm(t('delQ')))return;S.exps=S.exps.filter(function(x){return x.id!==id;});ls('tv_exps',JSON.stringify(S.exps));if(!S.noBack)call({api:'delexp',id:id}).catch(function(){});keepForm();}
 function guessMe(){return PEOPLE.indexOf(S.voter)>=0?S.voter:'Zoey';}
